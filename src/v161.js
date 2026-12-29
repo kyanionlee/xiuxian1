@@ -204,7 +204,7 @@ recalc = function(...a){
     if (f.spec) Object.entries(FLOW_SPEC[f.spec].st[f.specTier - 1]).forEach(([k, v]) => add[k] += v);
     if (f.mix) Object.entries(f.mix.st).forEach(([k, v]) => add[k] += v);
     const s = P.st, baseMax = s.maxHp;
-    s.dmg *= 1 + add.dmg; s.crit = Math.min(0.75, s.crit + add.crit); s.area *= 1 + add.area;
+    s.flowDamage = 1 + add.dmg; s.dmg *= s.flowDamage; s.crit = Math.min(0.75, s.crit + add.crit); s.area *= 1 + add.area;
     s.cdMul = Math.max(0.35, s.cdMul * (1 - add.cd)); s.regen += add.regen;
     s.petMul *= (1 + add.pet) * (FLOW.frenzyT > 0 ? 1.6 : 1);
     if (add.hp){ s.maxHp = Math.round(s.maxHp * (1 + add.hp)); if (prev && s.maxHp > prev) P.hp += s.maxHp - Math.max(prev, baseMax); }
@@ -215,6 +215,9 @@ recalc = function(...a){
   } catch (e) {}
   return r;
 };
+// Final damage reads st.raw, independently of the display value st.dmg.
+const damageBeforeFlow = dmgFactor;
+dmgFactor = function(cat){return damageBeforeFlow(cat) * (P.st.flowDamage || 1);};
 const _addSkill161 = addSkill;
 addSkill = function(k, ...a){ const r = _addSkill161(k, ...a); try { if (SK[k] && SK[k].cat !== 'p') recalc(); } catch (e) {} return r; };
 

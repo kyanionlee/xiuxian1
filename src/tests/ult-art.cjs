@@ -3,11 +3,11 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 const {chromium}=require('playwright'),src=path.resolve(__dirname,'..'),root=path.dirname(src);let html;
 const memFS={...fs,writeFileSync(p,data){if(path.resolve(p)===path.join(root,'index.html'))html=data;else fs.writeFileSync(p,data);}};
 vm.runInNewContext(fs.readFileSync(path.join(src,'build.cjs'),'utf8'),{require:n=>n==='fs'?memFS:require(n),__dirname:src,console:{log(){}},Buffer});
-const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/ult-art-baseline.json'),'utf8'));
+fs.mkdirSync(path.join(root,'test-results'),{recursive:true});const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/ult-art-baseline.json'),'utf8'));
 (async()=>{const b=await chromium.launch({headless:true,args:["--enable-gpu","--use-angle=d3d11"],...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{})});const sys=await (await b.newBrowserCDPSession()).send('SystemInfo.getInfo');const report={environment:'Playwright Chromium, D3D11 GPU rendering; mobile viewport simulation, not phone hardware',gpu:sys.gpu.devices,features:sys.gpu.featureStatus,runs:[],checks:[]};
 try{for(const size of [{width:1920,height:1080},{width:390,height:844}])for(const mode of ['vivid','simple','perf']){
  const p=await b.newPage({viewport:size,isMobile:size.width===390,hasTouch:size.width===390,deviceScaleFactor:1});const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('http://game.test/**',r=>{const u=new URL(r.request().url());if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:html});if(!u.pathname.startsWith('/assets/')&&!u.pathname.startsWith('/assets/ult/'))return r.fulfill({status:404,body:''});const f=path.join(root,u.pathname);return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f)}):r.fulfill({status:404,body:''});});
+ await p.route('http://game.test/**',r=>{const u=new URL(r.request().url());if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:html});if(!u.pathname.startsWith('/assets/')&&!u.pathname.startsWith('/src/assets/ult/'))return r.fulfill({status:404,body:''});const f=path.join(root,u.pathname);return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f)}):r.fulfill({status:404,body:''});});
  await p.addInitScript(()=>{window.nativeArtRAF=requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;});await p.goto('http://game.test/');
  await p.evaluate(mode=>{vividCombat=mode!=='simple';PERF.done=mode==='perf';META.sfx=false;META.bgm=false;META.hintsDone=true;setupSel.cls='jian';newRun('jian',0);startStage({id:'warm',type:'combat',r:3});},mode);
  await p.evaluate(async()=>{for(let i=0;i<120&&!ULT_ART.sprites[9];i++)await new Promise(r=>setTimeout(r,20));if(ULT_ART.sprites.length!==10)throw Error('Atlas not decoded');});
@@ -42,5 +42,5 @@ try{for(const size of [{width:1920,height:1080},{width:390,height:844}])for(cons
   },baseline);report.checks.push({viewport:size,gameplayEquivalentCases:same});
  }
  await p.close();
-}fs.writeFileSync(path.join(src,'tests','ult-art-results.json'),JSON.stringify(report,null,2)+'\n');
+}fs.writeFileSync(path.join(root,'test-results','ult-art-results.json'),JSON.stringify(report,null,2)+'\n');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,12 @@
+{
+  "jian": "src/assets/ult/icon-ult-jian.webp",
+  "fa": "src/assets/ult/icon-ult-fa.webp",
+  "ti": "src/assets/ult/icon-ult-ti.webp",
+  "hun": "src/assets/ult/icon-ult-hun.webp",
+  "yue": "src/assets/ult/icon-ult-yue.webp",
+  "array": "src/assets/ult/icon-ult-array.webp",
+  "fu": "src/assets/ult/icon-ult-fu.webp",
+  "yushou": "src/assets/ult/icon-ult-yushou.webp",
+  "kuilei": "src/assets/ult/icon-ult-kuilei.webp",
+  "du": "src/assets/ult/icon-ult-du.webp"
+}

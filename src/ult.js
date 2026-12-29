@@ -31,7 +31,7 @@ function ultCd(){ return Math.max(ULT.minCd, ULT.cd * (P && P.st ? P.st.cdMul : 
 function castUlt(){
   const s = STAGE; if (state !== 'play' || !s || s.done || !P) return;
   if (ULT.t > 0) return toast(`大招冷却中：${Math.ceil(ULT.t)} 秒`);
-  const cls = P.cls in ULTS ? P.cls : 'jian', U = ULTS[cls], base = ultBase(), area = P.st.area;
+  const cls = P.cls in ULTS ? P.cls : 'jian', U = ULTS[cls], base = ultBase() * (cls === 'jian' ? swordSpirit.ultimate() : 1), area = P.st.area;
   ULT.t = ultCd(); P.inv = Math.max(P.inv || 0, ULT.inv);
   banner(U.name); try { sfx('evo'); } catch (e) {} shake = Math.max(shake || 0, 8);
   const ring = (r, dur = 0.6) => emitUltArt(cls, P.x, P.y, r, dur);

@@ -1,12 +1,12 @@
 // Targeted checks only. Build into memory: never read/write the root index.html.
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const {chromium}=require('playwright'),src=path.resolve(__dirname,'..'),root=path.dirname(src);
-let html;const guardedFS={...fs,readFileSync(p,...args){assert.notStrictEqual(path.resolve(p),path.join(root,'index.html'));return fs.readFileSync(p,...args);},writeFileSync(p,data){assert.strictEqual(path.resolve(p),path.join(root,'index.html'));html=data;}};
+let html,js;const guardedFS={...fs,readFileSync(p,...args){assert.notStrictEqual(path.resolve(p),path.join(root,'index.html'));return fs.readFileSync(p,...args);},writeFileSync(p,data){if(path.resolve(p)===path.join(root,'assets/game.js')){js=data;return}assert.strictEqual(path.resolve(p),path.join(root,'index.html'));html=data;}};
 vm.runInNewContext(fs.readFileSync(path.join(src,'build.cjs'),'utf8'),{require:n=>n==='fs'?guardedFS:require(n),__dirname:src,console,Buffer});
 (async()=>{const browser=await chromium.launch({...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{})});let checks=0;
 try{for(const size of [{width:360,height:640},{width:390,height:844},{width:844,height:390},{width:1280,height:800}]){
  const page=await browser.newPage({viewport:size,isMobile:size.width<900,hasTouch:size.width<900});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('http://game.test/**',async route=>{const url=new URL(route.request().url());if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:html});const file=path.join(root,decodeURIComponent(url.pathname));if(url.pathname.startsWith('/assets/')&&fs.existsSync(file))return route.fulfill({body:fs.readFileSync(file)});return route.fulfill({status:404,body:''});});
+ await page.route('http://game.test/**',async route=>{const url=new URL(route.request().url());if(url.pathname==='/assets/game.js')return route.fulfill({body:js,contentType:'application/javascript'});if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:html});const file=path.join(root,decodeURIComponent(url.pathname));if(url.pathname.startsWith('/assets/')&&fs.existsSync(file))return route.fulfill({body:fs.readFileSync(file)});return route.fulfill({status:404,body:''});});
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
  await page.goto('http://game.test/');
  const results=await page.evaluate(()=>{
@@ -15,7 +15,7 @@ try{for(const size of [{width:360,height:640},{width:390,height:844},{width:844,
    Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;
    const a=[['pause does not duplicate',count===overlay.querySelectorAll('button').length],['tree unique',overlay.querySelectorAll('[data-act="v7-tree"]').length===1],['resume footer',!!overlay.querySelector('.pause-footer > [data-act="resume"]')],['quit last',overlay.querySelector('.pause-footer').lastElementChild.dataset.act==='quit']];
    for(let i=0;i<4;i++){state='play';pause();}a.push(['reopen unique',overlay.querySelectorAll('[data-act="v7-options"]').length===1]);
-   showTree();a.push(['passives expanded',[...overlay.querySelectorAll('details')].some(d=>d.open&&d.querySelector('summary').textContent==='本职业心法')]);
+   showTree();const passTab=overlay.querySelectorAll('.hd-tabs button')[1];passTab.click();a.push(['passive tab opens',passTab.textContent==='本职业心法'&&passTab.getAttribute('aria-pressed')==='true'&&!!overlay.querySelector('.supply-grid:not([hidden]) .hd-tile')]);
    a.push(['no horizontal overflow',document.documentElement.scrollWidth<=innerWidth]);
    state='play';overlay.hidden=true;hud();const bell=document.getElementById('rush-btn'),l=document.getElementById('lure-btn');
    a.push(['touch controls visible',!advanceEl.hidden&&bell.getBoundingClientRect().height>=44&&l.getBoundingClientRect().height>=44]);
@@ -46,4 +46,5 @@ try{for(const size of [{width:360,height:640},{width:390,height:844},{width:844,
  await page.close();
 }console.log(`PASS ${checks} focused checks; no root HTML read or written.`);
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+
 
