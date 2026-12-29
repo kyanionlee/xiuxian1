@@ -54,7 +54,7 @@ function dashEnd(sx, sy, ex, ey){
   const ang = Math.atan2(ey - sy, ex - sx), len = Math.hypot(ex - sx, ey - sy);
   if (art){
     const f = (0.8 + 0.2 * art.lvl) * (art.ev ? 1.6 : 1);
-    if (art.cls === 'jian'){ for (const e of pathEnemies(sx, sy, ex, ey, 22)) hit(e, base * 1.2 * f, sx, sy, 60, 'w'); fx.push({ k:'thrust', x:sx, y:sy, a:ang, len, w:16, t:0, dur:0.25 }); }
+    if (art.cls === 'jian'){ const crossed=pathEnemies(sx,sy,ex,ey,22), boost=swordSpirit.dash(crossed.length); for(const e of crossed)hit(e,base*1.2*f*boost,sx,sy,60,'w'); fx.push({ k:'thrust', x:sx, y:sy, a:ang, len, w:16, t:0, dur:0.25 }); }
     if (art.cls === 'fa') for (const e of pathEnemies(sx, sy, ex, ey, 26)) hit(e, base * 0.5 * f, sx, sy, 20, 'g', { slow:2 });
     if (art.cls === 'du') for (const e of pathEnemies(sx, sy, ex, ey, 26)){ hit(e, base * 0.2 * f, sx, sy, 10, 'g'); applyPoison(e, base * 0.4 * f, 4); }
     if (art.cls === 'hun'){ const hs = pathEnemies(sx, sy, ex, ey, 24); for (const e of hs) hit(e, base * 0.7 * f, sx, sy, 30, 'g'); heal(P.st.maxHp * 0.015 * Math.min(5, hs.length), true); }

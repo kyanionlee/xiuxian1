@@ -1,17 +1,11 @@
 {
-  "name": "xiuxian1",
-  "version": "1.4.0",
-  "private": true,
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "build": "node src/build.cjs",
-    "package:offline": "node src/package-offline.cjs",
-    "verify:baseline": "node src/tests/verify-baseline.cjs",
-    "test": "node src/tests/run.cjs"
-  },
-  "devDependencies": {
-    "playwright": "1.62.1"
-  }
+ "name": "xiuxian1-hd",
+ "private": true,
+ "scripts": {
+  "build": "node src/build.cjs",
+  "test": "node src/build.cjs && node src/tests/run.cjs",
+  "test:perf": "node src/tests/ult-art.cjs",
+  "package:offline": "node src/build.cjs && node src/package-offline.cjs"
+ },
+ "devDependencies": {"playwright":"1.62.1"}
 }

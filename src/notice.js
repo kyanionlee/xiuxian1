@@ -89,3 +89,4 @@ document.addEventListener('click', e => {
   if (a === 'notice-open') showNotice(NOTICES.slice(0, 3), false);
   else closeNotice(a === 'notice-never');
 }, true);
+

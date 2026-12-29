@@ -1,0 +1,73 @@
+#overlay .hs-page{display:block!important;max-width:780px!important;text-align:left}
+#overlay .hs-page .hs-land{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#041723eb 0%,#03162469 70%),var(--scene) center 40%/cover,#0d2c33;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:7px;min-height:148px;margin:0 0 12px;padding:16px 22px;box-sizing:border-box;border-bottom:1px solid #c8ab6f}
+#overlay .hs-page .hs-heading{position:relative;z-index:1;text-shadow:0 2px 4px #03141b}
+#overlay .hs-page .hs-heading h2{font:bold 32px/1.35 serif!important;margin:5px 0!important;color:#fff0bf!important;text-align:left!important}
+#overlay .hs-page .hs-heading .journey-kicker{display:block;text-align:left!important;margin:0!important;font-size:14px!important;letter-spacing:.08em;color:#bce5d8!important}
+#overlay .hs-page .hs-land:has(.hs-face:not([hidden])){min-height:192px;padding-right:42%}
+#overlay .hs-face{position:absolute;inset:0 0 0 auto;width:51%;height:100%;object-fit:cover;object-position:50% 28%;mask-image:linear-gradient(90deg,transparent,black 32%);-webkit-mask-image:linear-gradient(90deg,transparent,black 32%)}
+#overlay .hs-money{color:#ffdd8d;font-size:15px}
+#overlay .hs-page .story{font-size:17px!important;line-height:1.8!important;max-width:none!important;margin:14px 5px!important;color:#f5ecda!important;text-align:left!important}
+#overlay .hs-page .btn{box-sizing:border-box!important;white-space:normal!important;height:auto!important}
+#overlay .hs-page .btn:enabled:hover{border-color:#ecc479!important;background:#23515a!important;color:#fff4c8!important}
+#overlay .hs-page .btn.story-choice{display:flex!important;align-items:center;justify-content:flex-start;width:100%!important;margin:8px 0!important;text-align:left!important;padding:12px!important;font-size:16px!important;line-height:1.55!important;gap:12px}
+#overlay .hs-page .story-choice:before{content:"";width:9px;height:9px;flex:none;transform:rotate(45deg);border:1px solid #e2bc70;background:#d3a45244}
+#overlay .hs-page .help{color:#c5dfd8;font-size:14px!important;line-height:1.6!important;margin:9px 0!important}
+#overlay .hs-page .hs-land>.btn{flex:none;background:#09252de6!important}
+#overlay .hs-page .actions{display:flex;justify-content:center;align-items:stretch;gap:7px}
+#overlay .hs-page .actions .btn{flex:1}
+#overlay .hs-page :is(.encounter-paths,.cards){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:10px 0!important}
+#overlay .hs-page :is(.encounter-paths,.cards) .card{min-height:0!important;margin:0!important;width:100%!important;max-width:none!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;padding:15px!important;text-align:left!important;border:1px solid var(--hue,#84b5a9)!important;border-radius:8px!important;background:linear-gradient(135deg,#183d43,#10252f)!important;box-shadow:none!important}
+#overlay .hs-page .card:before,#overlay .hs-page .card:after{display:none!important}
+#overlay .hs-page .card .paint-icon{width:55px!important;height:55px!important}
+#overlay .hs-page .card b{display:block!important;color:var(--hue,#ffdf9d)!important;font:bold 19px/1.45 serif!important}
+#overlay .hs-page .card :is(.d,small,em){display:block!important;color:#edf6ef!important;font:15px/1.55 sans-serif!important;margin:2px 0!important;opacity:1!important}
+#overlay .hs-page .card em{color:#b6d8d3!important;font-size:14px!important}
+#overlay .hs-page .card:disabled :is(b,small){color:#c4d4d8!important}
+#overlay .hs-page .card:disabled{border-color:#536269!important;background:#142730!important}
+#overlay .hs-page .card[data-k=fight]{--hue:#ffb394}
+#overlay .hs-page .card[data-k=leave]{--hue:#99edce}
+#overlay .hs-reward .sub{color:#f5e4b7;text-align:left;margin:5px 0;font-size:16px!important}
+#overlay .hs-page .journey-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#overlay .hs-page .journey-card{display:flex;flex-direction:column;text-align:left;padding:9px!important;gap:4px;min-width:0!important;margin:0!important;background:#112e36;border:1px solid #53716e;border-radius:8px}
+#overlay .hs-page .journey-card .npc-portrait{height:155px!important;max-height:none!important;width:100%!important;object-fit:cover;object-position:50% 25%;border-radius:5px!important;margin:0!important}
+#overlay .hs-page .journey-avatar{font:bold 20px serif!important;color:#ffdc9c!important;margin:4px 0 0!important}
+#overlay .hs-page .journey-card :is(small,p){font-size:14px!important;color:#d9e7dc!important;line-height:1.5!important;margin:0!important}
+#overlay .hs-page .journey-card .actions{display:grid!important;grid-template-columns:1fr;margin-top:auto!important}
+#overlay .hs-page .journey-card .btn{width:100%!important;padding:6px 2px!important}
+.hs-meter{display:block;width:100%;height:12px;accent-color:#74e4bf}
+.hs-meter::-webkit-meter-bar{background:#081b23;border:0}
+.hs-meter::-webkit-meter-optimum-value{background:#7edbc1}
+#overlay .hs-person .journey-banner{margin:8px 0!important;text-align:left;padding:12px!important;background:#16343b!important}
+#overlay .hs-person .journey-banner[hidden]{display:none!important}
+#overlay .hs-person .journey-banner :is(h3,p){margin:4px 0!important;line-height:1.55!important}
+#overlay .hs-person .journey-banner p{font-size:15px!important;color:#e3efe6}
+#overlay .hs-person .hd-tabs{margin-top:10px}
+#overlay .hs-person>.btn,#overlay .hs-person .journey-banner .btn{width:100%!important;margin-top:6px}
+#overlay .hs-person .actions{display:grid!important;grid-template-columns:1fr 1fr}
+#overlay .hs-person .actions .btn{min-width:0!important;width:100%!important}
+#overlay .hs-book .karma-sec{background:#123039;border:1px solid #426261;padding:12px;border-radius:6px;margin:8px 0}
+#overlay .hs-page .btn[data-act=j-talk]:enabled,#overlay .hs-page .btn[data-act=j-npc]:enabled,#overlay .hs-page .btn[data-act=j-quest]:enabled{background:linear-gradient(#ffe8a9,#ceab69)!important;color:#14222a!important;border-color:#ffdc8a!important;text-shadow:none!important}
+#overlay .hs-people .hs-land,#overlay .hs-book .hs-land{min-height:104px}
+@media(max-width:680px){
+#overlay .hs-page .hs-land{padding:12px!important;min-height:116px}
+#overlay .hs-page .hs-land:has(.hs-face:not([hidden])){min-height:148px;padding-right:43%!important}
+#overlay .hs-page .hs-heading h2{font-size:23px!important}
+#overlay .hs-page .hs-heading .journey-kicker{font-size:13px!important;letter-spacing:.02em}
+#overlay .hs-page .story{font-size:16px!important;line-height:1.68!important;margin:10px 2px!important}
+#overlay .hs-page .btn.story-choice{font-size:15px!important;padding:9px!important}
+#overlay .hs-page :is(.encounter-paths,.cards){grid-template-columns:1fr!important;gap:7px!important}
+#overlay .hs-page :is(.encounter-paths,.cards) .card{flex-direction:row;align-items:center!important;padding:10px!important}
+#overlay .hs-page .card .paint-icon{width:46px!important;height:46px!important}
+#overlay .hs-page .card b{font-size:17px!important}
+#overlay .hs-page .card :is(.d,small,em){font-size:14px!important;line-height:1.45!important;margin:0!important}
+#overlay .hs-page .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#overlay .hs-page .journey-card{padding:6px!important}
+#overlay .hs-page .journey-card .npc-portrait{height:32vw!important}
+#overlay .hs-page .journey-card .btn{font-size:14px!important}
+#overlay .hs-page .journey-card :is(p,small){font-size:13px!important}
+#overlay .hs-reward .sub{font-size:14px!important}
+#overlay .hs-page .hs-land>.btn{padding:6px!important}
+}
+#overlay .hs-page .hs-land>.hs-face{position:absolute!important;inset:0 0 0 auto!important;width:51%!important;height:100%!important;max-height:none!important;max-width:none!important;margin:0!important;object-fit:cover!important;object-position:50% 28%!important;border:0!important;border-radius:0!important}
+#overlay .hs-reward .completion-note{background:none!important;border:none!important;text-align:left;padding:0!important}
+#overlay .hs-page .card{color:#fff4db!important}

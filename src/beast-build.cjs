@@ -1,0 +1,16 @@
+module.exports=function(edit){
+ const hook=(a,b)=>edit(a,b)
+ hook('if (P.revives > 0) revive();','if (pack.guard()) return; if (P.revives > 0) revive();')
+ hook('const tgt = e.toCore && core && core.hp > 0 ? core : P;', 'const tgt = e.toCore && core && core.hp > 0 ? core : pack.bait(e);')
+ hook('if (dP < e.r + P.r) hurt(e.dmg, e);','if (tgt!==P && tgt!==core && d<e.r+14) pack.contact(e,tgt); else if (dP < e.r + P.r) hurt(e.dmg, e);')
+ hook('if(intentHit(a,P.x,P.y))hurt','pack.hazard(a,e);if(intentHit(a,P.x,P.y))hurt')
+ hook('const want = P.sk[k] ? Math.min(12, S(k).n + bonus) : 0;', 'const want = pack.count(k,P.sk[k] ? Math.min(12, S(k).n + bonus) : 0);')
+ hook('const mul = summonMul(), spdMul','const basePet = summonMul(), spdMul')
+ hook('const sk = SK[a.sk], s = S(a.sk), beh = sk.beh,','const mul=basePet*pack.power(a), sk = SK[a.sk], s = S(a.sk), beh = sk.beh,')
+ hook('let t = a.tgt; if (!t || t.dead || d2(t, P) > 440 * 440) t = a.tgt = nearest(a.x, a.y, 330);','let t = a.tgt; if(P.cls==="yushou") t=a.tgt=pack.target(a);else if (!t || t.dead || d2(t, P) > 440 * 440) t = a.tgt = nearest(a.x, a.y, 330);')
+ hook('const t = nearest(a.x, a.y, 320);','const t = P.cls==="yushou"?pack.target(a,320):nearest(a.x, a.y, 320);')
+ hook('if (a.cd <= 0){ const vis = visible();','if (a.cd <= 0){ const lock=P.cls==="yushou"?pack.target(a):null;const vis = P.cls==="yushou"?(lock?[lock]:[]):visible();')
+ hook('addShield(P.st.maxHp * s.shield,','addShield(P.st.maxHp * s.shield*pack.support(true),')
+ hook('heal(P.st.maxHp*s.heal);','heal(P.st.maxHp*s.heal*pack.support(false));')
+ hook('for (const a of SUMS) drawSummon(a);','for (const a of SUMS) drawSummon(a); pack.mark();')
+}

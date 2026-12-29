@@ -1,0 +1,54 @@
+{
+  "max": 100,
+  "gain": {
+    "critBonus": 2,
+    "dashThroughCap": 15,
+    "dashThroughEnemy": 5,
+    "eliteKill": 15,
+    "flowFengProc": 20,
+    "flowMixProc": 15,
+    "kill": 3,
+    "matchWeaponMul": 1.25,
+    "skillHit": 2,
+    "skillHitCapPerSkillPerSec": 6,
+    "weaponHit": 1,
+    "weaponHitCapPerSwing": 3
+  },
+  "loss": {
+    "decayDelaySec": 4,
+    "decayPerSec": 6,
+    "onHurt": 10
+  },
+  "spend": {
+    "dashCost": 30,
+    "dashDmgMul": 1.8,
+    "ultDmgPer10": 0.08
+  },
+  "passives": {
+    "jian_armor": {
+      "hurtLossMin": 2,
+      "hurtLossReducePerRank": 2
+    },
+    "jian_blade": {
+      "jianyiMaxPerRank": 4
+    },
+    "jian_focus": {
+      "decayDelayPerRank": 0.6
+    },
+    "jian_heart": {
+      "burstDmgPerRank": 0.06
+    },
+    "jian_move": {
+      "dashCostMin": 15,
+      "dashCostReducePerRank": 3
+    },
+    "jian_shen": {
+      "arrayRadiusPerRank": 0.05
+    }
+  },
+  "burst": {
+    "targets": 5,
+    "radius": 420,
+    "baseMul": 1.5
+  }
+}

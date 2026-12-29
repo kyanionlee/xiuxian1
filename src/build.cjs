@@ -64,4 +64,17 @@ patch('<h3>${SK[k].name}</h3>','<h3>${skillIcon(SK[k])} ${SK[k].name}</h3>');
 patch('</style>',fs.readFileSync(path.join(__dirname,'icons.css'),'utf8')+'\n</style>');
 patch('</style>',fs.readFileSync(path.join(__dirname,'mobile-polish.css'),'utf8')+'\n</style>');
 for(const url of Object.values(JSON.parse(fs.readFileSync(path.join(__dirname,'icon-manifest.json'),'utf8'))))if(!fs.existsSync(path.join(root,url)))throw Error('Missing icon '+url);
+h=require(path.join(__dirname,'hd-build.cjs'))(h);
+// Keep boot feedback inline; browser caches the rest by content hash.
+const from=h.lastIndexOf('<script>'),end=h.indexOf('</script>',from)
+if(from<0||end<0||!h.slice(from,end).includes('window.gameBootReady();'))throw Error('main script not found')
+const code=h.slice(from+8,end)
+const digest=require('node:crypto').createHash('sha256').update(code).digest('hex').slice(0,12)
+for(const key of ['town','academy','qin','herbs','grove','shrine','chamber','warden'])if(!fs.existsSync(path.join(root,'assets','hd',key+'.webp')))throw Error('Missing town art '+key)
+const bundle='assets/game.js'
+fs.writeFileSync(path.join(root,bundle),code)
+h=h.slice(0,from)+'<script src="'+bundle+'?v='+digest+'">'+h.slice(end)
 fs.writeFileSync(path.join(root,'index.html'),h);console.log('Built',Buffer.byteLength(h));
+
+
+

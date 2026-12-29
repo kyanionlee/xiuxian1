@@ -1,0 +1,69 @@
+{
+  "commands": {
+    "button": "single_cycle_button",
+    "longPress": "focus_lock_elite_or_boss",
+    "matchWeaponSwitchCdSec": 0.5,
+    "modes": {
+      "attack": {
+        "activityRadius": 440,
+        "name": "进攻",
+        "targeting": "each_nearest"
+      },
+      "defend": {
+        "activityRadius": 120,
+        "guardReductionCap": 0.3,
+        "guardReductionPerBeast": 0.1,
+        "guardShieldHealMul": 1.3,
+        "hazardDmgMul": 0.5,
+        "name": "防守",
+        "targeting": "nearest_to_owner"
+      },
+      "focus": {
+        "focusDmgBonus": 0.15,
+        "name": "集火",
+        "targeting": "shared_locked_target"
+      }
+    },
+    "switchCdSec": 1
+  },
+  "lifePool": {
+    "baseByChapter": [
+      300,
+      700,
+      1400
+    ],
+    "beastsoulPerRank": 0.15,
+    "enemyRetargetProb": 0.3,
+    "enemyRetargetProbDefend": 0.6,
+    "legionReviveCdReducePerRank": 1,
+    "perSkillGroup": true,
+    "reviveCdSec": 12,
+    "reviveKnockback": true
+  },
+  "guardOwner": {
+    "invSec": 1.5,
+    "lethalSave": true,
+    "maxPerStage": 1,
+    "ownerHpLeft": 1,
+    "priority": [
+      "guardOwner",
+      "revive",
+      "bingjie"
+    ],
+    "sacrificeOneGroup": true
+  },
+  "blood": {
+    "autoDefault": true,
+    "costMinFrac": 0.04,
+    "costReducePerRank": 0.01,
+    "hpCostFrac": 0.08,
+    "maxPerGroupPerStage": 2
+  },
+  "cap": 24,
+  "cache": 0.25,
+  "overflow": 0.06,
+  "beeCap": 6,
+  "markSec": 3,
+  "wolfBonus": 0.1,
+  "shieldBonus": 0.25
+}
